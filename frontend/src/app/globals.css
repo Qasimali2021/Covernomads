@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.react-select-container__value-container {
+	height: 56px !important;
+}
+
+/* .policies-table > tbody > td {
+	font-size: 5px !important;
+} */

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<style>
+		body {
+			font-family: 'Poppins', sans-serif !important;
+		}
+		p {
+			margin: 0 !important;
+		}
+		.mb {
+			margin-bottom: 20px !important;
+		}
+	</style>
+	<body>
+		<p>Dear {{firstName}} {{lastName}},</p>
+		<p><strong>Product:</strong> {{productName}} Travel Insurance</p>
+		<p class="mb"><strong>Number:</strong> {{policyNumber}}</p>
+		<p>
+			Thank you for insuring with Insurance House PJSC, for coverage from
+			<strong>{{policyStartDate}}</strong> to
+			<strong>{{policyEndDate}}</strong>.
+		</p>
+		<p>
+			We are pleased to enclose your Certificate of Insurance for your
+			safekeeping. This document will serve as legal proof of your insurance
+			contract with us, and is extremely useful when you need to make claims or
+			enquiries. Attached are the key documents:
+		</p>
+		<ul>
+			<li>
+				<a
+					href="{{coiLink}}"
+					target="_blank"
+				>
+					Certificate of Insurance
+				</a>
+			</li>
+			<li>
+				<a
+					href="{{receiptLink}}"
+					target="_blank"
+				>
+					Premium Receipt
+				</a>
+			</li>
+			<li>
+				<a
+					href="{{invoiceLink}}"
+					target="_blank"
+				>
+					VAT Receipt
+				</a>
+			</li>
+			<li>
+				<a
+					href="{{termsAndConditionsLink}}"
+					target="_blank"
+				>
+					Policy Wording
+				</a>
+			</li>
+		</ul>
+		<p class="mb">
+			You can refer to the Policy Wording for the full terms, conditions or
+			exclusions. Thank you for your trust and support in Insurance House!
+		</p>
+		<p>Yours sincerely,</p>
+		<p>Insurance House PJSC</p>
+	</body>
+</html>

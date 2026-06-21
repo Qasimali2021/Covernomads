@@ -1,0 +1,13 @@
+dispatch:
+  - url: 'dev-api.covernomads.com/*'
+    service: cvn-backend-dev
+  - url: 'api.covernomads.com/*'
+    service: cvn-backend-prod
+  - url: 'dev-b2b.covernomads.com/*'
+    service: cvn-frontend-dev
+  - url: 'b2b.covernomads.com/*'
+    service: cvn-frontend-prod
+  - url: 'dev-partners.covernomads.com/*'
+    service: cvn-partner-dev
+  - url: 'partners.covernomads.com/*'
+    service: cvn-partner-prod

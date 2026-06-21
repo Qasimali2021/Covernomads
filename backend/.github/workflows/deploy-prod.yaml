@@ -1,0 +1,33 @@
+name: Deploy cvn-backend-prod to GCP
+on:
+  release:
+    types:
+      - created
+      - edited
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Create .env File
+        run: |
+          echo "JWT_SECRET=${{ secrets.JWT_SECRET_PROD }}" >> .env
+          echo "DB_URI=${{ secrets.DB_URI }}" >> .env
+          echo "DB_NAME=${{ secrets.DB_NAME_PROD }}" >> .env
+          echo "EMAIL_USER=${{ secrets.EMAIL_USER }}" >> .env
+          echo "EMAIL_PASS=${{ secrets.EMAIL_PASS }}" >> .env
+          echo 'STRIPE_SECRET_KEY=${{ secrets.STRIPE_SECRET_KEY_PROD }}' >> .env
+          echo 'STRIPE_WEBHOOK_SECRET=${{ secrets.STRIPE_WEBHOOK_SECRET_PROD }}' >> .env
+      - name: Install dependencies
+        run: |
+          npm install
+      - name: Deploy to GCP
+        env:
+          PROJECT_ID: fresh-base-423317-d9
+          SERVICE_ACCOUNT_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          gcloud auth activate-service-account --key-file <(echo $SERVICE_ACCOUNT_KEY)
+          gcloud config set project fresh-base-423317-d9
+          gcloud app deploy app-prod.yaml
+          gcloud app deploy dispatch.yaml

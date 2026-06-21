@@ -1,0 +1,28 @@
+name: Deploy cvn-frontend-dev to GCP
+on:
+  push:
+    branches:
+      - dev
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Create .env File
+        run: |
+          echo "NEXT_PUBLIC_SERVER_URL=https://dev-api.covernomads.com/api/" | cat > .env
+      - name: Install dependencies
+        run: |
+          npm install
+      - name: Create production build of next app
+        run: |
+          npm run build
+      - name: Deploy to GCP
+        env:
+          PROJECT_ID: fresh-base-423317-d9
+          SERVICE_ACCOUNT_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          gcloud auth activate-service-account --key-file <(echo $SERVICE_ACCOUNT_KEY)
+          gcloud config set project fresh-base-423317-d9
+          gcloud app deploy app-dev.yaml

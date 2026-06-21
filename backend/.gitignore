@@ -1,0 +1,10 @@
+.env
+scripts/
+node_modules
+
+node_modules/
+.env
+.next/
+dist/
+build/
+logs/
